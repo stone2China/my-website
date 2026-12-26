@@ -7,7 +7,7 @@ import { Button } from "./ui/button";
 
 export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme: theme, setTheme } = useTheme();
 
   const handleClick = () => {
     if(theme === "dark") {
@@ -25,7 +25,7 @@ export function ThemeToggle() {
 
   return (
     <Button
-      variant="ghost"
+      aria-label="切换深浅色" variant="ghost"
       size="icon"
       className="cursor-pointer"
       onClick={() => handleClick()}>

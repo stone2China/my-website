@@ -1,0 +1,5 @@
+[
+  {"name":"游戏","description":"游戏万岁！","image":"/static/game.svg"},
+  {"name":"航空","description":"我热爱飞行！","image":"/static/flight.svg","banner":true},
+  {"name":"开发","description":"喜欢写代码，做点有趣的东西！","image":"/static/code.svg","unframed":true}
+]

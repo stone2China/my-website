@@ -7,7 +7,7 @@ export default function Donate() {
       <img
         className="mt-10 ml-auto mr-auto shadow-md"
         src="/static/donate.jpg"
-        alt="donate"
+        alt="Stone 的打赏二维码"
         width={384}
         height={384}/>
     </Page>

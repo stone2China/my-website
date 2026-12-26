@@ -1,0 +1,13 @@
+export const siteName = "stone's Site"
+export const siteDescription = "一个热爱硬件开发，Minecraft和furry的人"
+export const siteEmail = "stone2_China@outlook.com"
+export const siteUrl = "https://stone-dev.top"
+export const siteIcon = location.origin + "/static/avatar.jpg"
+export const siteThemeColor = "#077955"
+export const travellingUrl = "https://travellings.cn/go.html"
+export const githubAccount = "https://github.com/stone2China"
+export const bilibili = "https://space.bilibili.com/3546714900269973"
+const playlistPath = "/cn/playlist/music/pl.u-V9D7mR9F37bXMNE"
+export const playlist = "https://music.apple.com" + playlistPath
+export const playlistEmbed = "https://embed.music.apple.com" + playlistPath
+export type FriendLink = {name:string, description?:string, url:string, avatar:string}

@@ -1,0 +1,12 @@
+.blog-article { line-height: 1.9; overflow-wrap: anywhere; }
+.blog-article > * + * { margin-top: 1.15rem; }
+.blog-article :is(h1,h2,h3,h4,h5,h6) { font-size: 1.2rem; font-weight: 600; margin-top: 2em; }
+.blog-article :is(h1,h2) { font-size: 1.5rem; }
+.blog-article ul { list-style: disc; padding-left: 1.5em; }
+.blog-article ol { list-style: decimal; padding-left: 1.5em; }
+.blog-article img { display: block; height: auto; max-width: 100%; margin: 1.5rem auto; border-radius: 0.6rem; }
+.blog-article blockquote { border-left: 3px solid var(--theme-foreground); padding-left: 1rem; color: var(--secondary-foreground); }
+.blog-article pre { background: var(--muted); padding: 1rem; border-radius: .5rem; overflow: auto; }
+.blog-article pre code { padding: 0; }
+.blog-article table { display: block; overflow-x: auto; }
+.blog-article th, .blog-article td { padding: .4rem .8rem; border: 1px solid var(--border); }

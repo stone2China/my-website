@@ -1,31 +1,23 @@
-"use client";
-
+import { Interests } from "./interests";
 import { Banner } from "./banner";
 import { TechStacks } from "./tech-stacks";
-import { Agent } from "./agent";
 import { ProjectsTable } from "./projects-table";
-import { GitalkComments } from "@/components/gitalk-comments";
+import { Comments } from "@/components/comments";
 
 export default function Home() {
   return (
-    <div className="page-padding pb-10 flex flex-col gap-20 overflow-y-auto overflow-x-hidden [&_span]:font-light">
+    <div className="pb-10 flex flex-col gap-20 overflow-y-auto overflow-x-hidden [&_span]:font-light page-padding">
       {/* Header */}
       <Banner />
 
       {/* Tech Stacks */}
       <TechStacks />
-
-      {/* AI Agent Section */}
-      <Agent />
+      <Interests />
 
       {/* Projects */}
       <ProjectsTable />
 
-      {/* Message Board */}
-      <section>
-        <h2 className="text-4xl font-semibold text-center">留言板</h2>
-        <GitalkComments issue={1}/>
-      </section>
+      <Comments />
     </div>
   );
 }

@@ -1,13 +1,11 @@
 "use client";
 
-import Image from "next/image";
+import type { FriendLink } from "@/profile";
 import {
   Card,
   CardDescription,
   CardTitle
 } from "@/components/ui/card";
-import type { ArrayElement } from "@/lib/utils";
-import type links from "@/data/info/links.json";
 import { Button } from "@/components/ui/button";
 
 export function LinkCard({
@@ -15,20 +13,20 @@ export function LinkCard({
   description,
   url,
   avatar
-}: ArrayElement<typeof links>) {
+}: FriendLink) {
   const handleClick = () => {
-    window.open(url, "_blank");
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
     <Card
-      className="h-28 p-0 flex flex-row gap-0 overflow-hidden rounded-md group cursor-pointer"
+      className="h-28 p-0 rounded-md flex flex-row gap-0 overflow-hidden cursor-pointer group"
       title={url}
       onClick={() => handleClick()}>
-      <Image src={avatar} alt={name} width={112} height={112} className="object-cover"/>
+      <img src={avatar} alt={name} width={112} height={112} className="object-contain p-8 bg-muted"/>
       <div className="p-5 flex flex-col justify-between">
         <CardTitle>
-          <Button className="text-xl p-0 font-semibold cursor-pointer group-hover:underline" variant="link">
+          <Button className="p-0 text-xl font-semibold group-hover:underline cursor-pointer" variant="link">
             {name}
           </Button>
         </CardTitle>

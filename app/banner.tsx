@@ -1,72 +1,76 @@
 "use client";
 
-import Link from "next/link";
-import { Book, ExternalLink, Github, Mail, Tv } from "lucide-react";
 import SplitText from "@/components/animations/split-text";
-import { Button } from "@/components/ui/button";
-import { githubAccount } from "@/lib/global";
 
-import Avatar from "@/assets/images/avatar.jpg";
+import { Music, Github, Mail, Tv } from "lucide-react";
+import { bilibili, githubAccount, siteEmail } from "@/profile";
+import { Button } from "@/components/ui/button";
+
+
 
 export function Banner() {
   return (
-    <section className="pt-40 flex justify-between items-center max-md:justify-center">
+    <section className="pt-40 max-md:pt-32 flex justify-between max-md:justify-center items-center">
       <div className="flex flex-col items-start max-md:items-center max-md:gap-2">
         <SplitText
-          text="Think Differen."
-          className="text-5xl font-normal italic overflow-visible"
+          tag="h1" text="Think Differen."
+          className="overflow-visible text-5xl max-md:text-[9vw] md:max-lg:text-[4.9vw] font-normal italic"
           delay={150}
           duration={2}
           ease="power3.out"
           splitType="words"
           onLetterAnimationComplete={() => {}}/>
+        
         <img
-          className="w-40 h-40 mt-10 rounded-full shadow-xl hidden max-md:block"
-          src={Avatar.src}
+          className="w-40 h-40 mt-10 rounded-full max-md:block hidden shadow-xl"
+          src="/static/avatar.jpg"
           alt="avatar"/>
-        <span className="mt-10 text-lg *:leading-9 max-md:text-center">
-          一个热爱硬件开发、Minecraft和furry的人，<br />
+        
+        <span className="mt-10 text-lg max-md:text-center max-sm:text-base max-sm:text-balance *:leading-9">
+          一个热爱硬件开发、飞行、Minecraft和furry的人，<br />
           很高兴能见到你！👋
         </span>
+
         <div className="mt-6 flex flex-wrap max-md:justify-center gap-0 [&>a]:text-foreground [&>a]:no-underline [&>a]:rounded-full">
           <Button
-            className="!text-white bg-theme hover:bg-theme-foreground mr-2"
+            className="mr-2 bg-theme hover:bg-theme-foreground text-white!"
             size="lg"
             asChild>
-            <Link href="/blog">
-              <Book stroke="#fff"/>
-              Blog
-            </Link>
+            <a href="/sheets/">
+              <Music stroke="#fff"/>
+              歌单
+            </a>
           </Button>
           <Button
             variant="ghost"
             size="icon-lg"
             asChild>
-            <Link href={githubAccount} target="_blank">
+            <a aria-label="GitHub" href={githubAccount} target="_blank" rel="noopener noreferrer">
               <Github />
-            </Link>
+            </a>
           </Button>
           <Button
             variant="ghost"
             size="icon-lg"
             asChild>
-            <Link href="https://space.bilibili.com/3546714900269973" target="_blank">
+            <a href={bilibili} aria-label="哔哩哔哩" target="_blank" rel="noopener noreferrer">
               <Tv />
-            </Link>
+            </a>
           </Button>
           <Button
             variant="ghost"
             size="icon-lg"
             asChild>
-            <Link href="mailto:stone2_China@outlook.com" target="_blank">
+            <a aria-label="电子邮件" href={`mailto:${siteEmail}`} target="_blank" rel="noopener noreferrer">
               <Mail />
-            </Link>
+            </a>
           </Button>
         </div>
       </div>
+
       <img
-        className="w-40 h-40 rounded-full shadow-xl max-md:hidden"
-        src={Avatar.src}
+        className="w-40 h-40 rounded-full max-md:hidden shadow-xl"
+        src="/static/avatar.jpg"
         alt="avatar"/>
     </section>
   );
