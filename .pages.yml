@@ -1,0 +1,19 @@
+media:
+  input: public/blog-images
+  output: /blog-images
+
+content:
+  - name: blog
+    label: 博客文章
+    type: collection
+    path: content/blog
+    extension: md
+    subfolders: false
+    filename:
+      template: "{year}-{month}-{day}-{hour}-{minute}-{second}.md"
+      field: create
+    fields:
+      - name: body
+        label: 文章正文
+        type: rich-text
+        required: true
