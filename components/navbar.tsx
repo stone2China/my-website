@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 
-import { ExternalLink, TramFront } from "lucide-react";
+import { ExternalLink, Github, TramFront } from "lucide-react";
 import { githubAccount, siteName, travellingUrl } from "@/profile";
 import {
   NavigationMenu,
@@ -26,11 +26,10 @@ const leftList: NavbarItem[] = [
   { name: "歌单", url: "/sheets/" },
   { name: "友链", url: "/links/" },
   { name: "打赏", url: "/donate/" },
-  { name: "Blog", url: "/blog/" },
 ];
 
 const rightList: NavbarItem[] = [
-
+  { name: "Blog", url: "/blog/" },
   { name: "Github", url: githubAccount, external: true },
 ];
 
@@ -65,13 +64,17 @@ export function Navbar() {
 
       <div className="flex items-center gap-1 max-sm:order-first max-sm:justify-between max-sm:w-full">
         <a className="sm:hidden mr-auto pl-2" href="/">{siteName}</a>
-        <NavigationMenuList>
+        <NavigationMenuList className="max-sm:gap-0 max-sm:[&_a]:px-1.5 max-sm:[&_a]:text-sm">
           {rightList.map(({ name, url, external }, i) => (
             <NavigationMenuItem key={i}>
               <NavigationMenuLink asChild>
-                <a href={url} target={external ? "_blank" : "_self"}>
-                  {name}
-                  {external && <ExternalLink />}
+                <a href={url} target={external ? "_blank" : "_self"}
+                   aria-label={name} aria-current={!external && location.pathname.startsWith(url) ? "page" : undefined}>
+                  {external ? <>
+                    <Github className="min-[385px]:hidden" />
+                    <span className="max-[385px]:hidden">{name}</span>
+                    <ExternalLink className="max-[385px]:hidden" />
+                  </> : name}
                 </a>
               </NavigationMenuLink>
             </NavigationMenuItem>

@@ -2,7 +2,7 @@
 
 import SplitText from "@/components/animations/split-text";
 
-import { Music, Github, Mail, Tv } from "lucide-react";
+import { Book, Github, Mail, Tv } from "lucide-react";
 import { bilibili, githubAccount, siteEmail } from "@/profile";
 import { Button } from "@/components/ui/button";
 
@@ -36,9 +36,9 @@ export function Banner() {
             className="mr-2 bg-theme hover:bg-theme-foreground text-white!"
             size="lg"
             asChild>
-            <a href="/sheets/">
-              <Music stroke="#fff"/>
-              歌单
+            <a href="/blog/">
+              <Book stroke="#fff"/>
+              Blog
             </a>
           </Button>
           <Button
