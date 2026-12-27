@@ -40,7 +40,7 @@ export default function Article({article}: {article: Post}) {
       </div>
 
       <a href={data.note ? "/blog/#notes" : "/blog/"}>← 返回博客</a>
-      <Comments />
+      <Comments thread={(data.note ? "note:" : "post:") + data.slug} />
     </div>
   );
 }

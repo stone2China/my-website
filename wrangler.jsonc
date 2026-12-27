@@ -1,9 +1,16 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "stone-dev-top",
+  "main": "worker.js",
+  "durable_objects": {
+    "bindings": [{ "name": "BOARD", "class_name": "Guestbook" }]
+  },
+  "migrations": [{ "tag": "guestbook-v1", "new_sqlite_classes": ["Guestbook"] }],
   "compatibility_date": "2026-06-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/messages"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }

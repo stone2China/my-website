@@ -1,6 +1,8 @@
 # 用 Cloudflare Workers 发布 Stone 网站
 
-网站使用 Workers Static Assets。Vite 生成多页静态文件，Wrangler 读取根目录的 `wrangler.jsonc`，仅将 `dist` 作为网站资源。当前配置没有自定义域名、路由绑定、数据库或后端脚本。下面是日后正式发布时的操作说明。连接仓库并启用生产构建可能立即发布，准备上线时再操作。
+网站使用 Workers Static Assets 和 worker.js。留言接口 /api/messages 通过 BOARD 绑定使用 SQLite Durable Object。首页和友链共用留言，每篇文章和笔记按 slug 分开。留言公开，昵称未经身份验证。访客可在原浏览器撤回自己的留言。
+
+站长删除留言时，把留言旁的数字编号写入根目录 removed-messages.json，例如 [12, 35]，提交到 main。部署后下次启动留言服务时会永久删除这些编号的留言。保留已有编号。测试留言请使用下面的本地 Worker，单独运行 Vite 仅预览前端。
 
 ## 1. 在本地预检
 
