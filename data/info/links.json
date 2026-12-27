@@ -1,1 +1,13 @@
-[{"name":"晴宙","url":"https://qingzhou.dpdns.org","avatar":"/static/friend.ico"}]
+[
+  {
+    "name": "晴宙",
+    "url": "https://qingzhou.dpdns.org",
+    "avatar": "/static/friend.ico"
+  },
+  {
+    "name": "汤汤Blog",
+    "description": "一本慢慢写的生活杂志",
+    "url": "https://zhijian-blog.pages.dev/",
+    "avatar": "https://zhijian-blog.pages.dev/images/159323-my1oo8ko851.jpg"
+  }
+]
