@@ -1,6 +1,6 @@
 export const siteName = "stone's Site"
 export const siteDescription = "一个热爱硬件开发，Minecraft和furry的人"
-export const siteEmail = "stone2_China@outlook.com"
+export const siteEmail = "stone.fox@stone-dev.top"
 export const siteUrl = "https://stone-dev.top"
 export const siteIcon = location.origin + "/static/avatar.jpg"
 export const siteThemeColor = "#077955"
