@@ -8,11 +8,11 @@ export function Footer() {
       <p className="flex flex-wrap px-5 gap-x-6 gap-y-2 justify-center">
         <a href="https://github.com/nocpiun/nocp.space">Template Source</a>
         <a
-          className="space-x-1"
-          href="https://netlify.com/"
-          title="原站托管于 Netlify"
+          className="inline-flex items-center gap-1.5"
+          href="https://workers.cloudflare.com/"
+          title="本站由 Cloudflare Workers 托管"
           target="_blank" rel="noopener noreferrer">
-          <img src="/static/netlify.png" alt="" className="inline-block size-5 mr-1"/><span>Netlify</span>
+          <img src="/static/cloudflare.svg" alt="" className="size-5"/><span>Cloudflare Workers</span>
         </a>
         <a
           className="space-x-1"
