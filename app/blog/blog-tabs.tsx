@@ -1,0 +1,54 @@
+"use client";
+
+import type { Post } from "./posts";
+import type { Note } from "./posts";
+import { useEffect, useState } from "react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ArticleCard } from "./article-card";
+import { NoteCard } from "./note-card";
+
+export function BlogTabs({ posts, notes }: {
+  posts: Post[]
+  notes: Note[]
+}) {
+  const [activeTab, setActiveTab] = useState("blog");
+
+  const handleTabChange = (value: string) => {
+    setActiveTab(value);
+    window.history.pushState(null, "", `#${value}`);
+  };
+
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if(hash === "notes" || hash === "blog") {
+      setActiveTab(hash);
+    }
+
+    const handleHashChange = () => {
+      const newHash = window.location.hash.slice(1);
+      if(newHash === "notes" || newHash === "blog") {
+        setActiveTab(newHash);
+      }
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  return (
+    <Tabs value={activeTab} onValueChange={handleTabChange} className="flex-2/3 max-sm:flex-1 min-w-0">
+      <TabsList className="[&>*]:cursor-pointer">
+        <TabsTrigger value="blog">博客 ({posts.length})</TabsTrigger>
+        <TabsTrigger value="notes">笔记 ({notes.length})</TabsTrigger>
+      </TabsList>
+      <TabsContent value="blog">
+        {!posts.length && <p className="py-10 text-secondary-foreground">暂无文章</p>}
+        {posts.map((post, i) => <ArticleCard {...post} key={i}/>)}
+      </TabsContent>
+      <TabsContent value="notes">
+        {!notes.length && <p className="py-10 text-secondary-foreground">暂无笔记</p>}
+        {notes.map((note, i) => <NoteCard {...note} key={i}/>)}
+      </TabsContent>
+    </Tabs>
+  );
+}

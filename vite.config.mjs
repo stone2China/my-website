@@ -1,3 +1,4 @@
+import { blogPlugin } from "./lib/blog-build.mjs"
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import svgr from 'vite-plugin-svgr'
@@ -15,7 +16,7 @@ function directoryUrls(server) {
 
 export default defineConfig({
   appType: 'mpa',
-  plugins: [tailwindcss(), svgr(), {
+  plugins: [tailwindcss(), svgr(), blogPlugin(), {
     name: 'directory-urls',
     configureServer: directoryUrls,
     configurePreviewServer: directoryUrls,
@@ -27,6 +28,6 @@ export default defineConfig({
       if(warning.code === 'MODULE_LEVEL_DIRECTIVE' && warning.message.includes('use client')) return
       warn(warning)
     },
-    output: {manualChunks: {markdown: ['marked', 'dompurify']}},
+
     input:['index.html','blog/index.html','links/index.html','sheets/index.html','donate/index.html']}}
 })

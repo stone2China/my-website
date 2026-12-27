@@ -57,7 +57,7 @@ export function Navbar() {
         {leftList.map(({ name, url }, i) => (
           <NavigationMenuItem key={i}>
             <NavigationMenuLink asChild>
-              <a aria-current={location.pathname.replace(/\/$/, "") === url.replace(/\/$/, "") ? "page":undefined} href={url}>{name}</a>
+              <a aria-current={(url === "/" ? location.pathname === "/" : location.pathname.startsWith(url)) ? "page":undefined} href={url}>{name}</a>
             </NavigationMenuLink>
           </NavigationMenuItem>
         ))}

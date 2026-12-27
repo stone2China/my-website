@@ -8,12 +8,76 @@ content:
     type: collection
     path: content/blog
     extension: md
+    format: yaml-frontmatter
     subfolders: false
-    filename:
-      template: "{year}-{month}-{day}-{hour}-{minute}-{second}.md"
-      field: create
+    filename: "{year}-{month}-{day}-{hour}-{minute}-{second}.md"
     fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: author
+        label: 作者
+        type: string
+        default: stone
+        required: true
+      - name: date
+        label: 发布日期
+        type: date
+        required: true
+      - name: tags
+        label: 标签（每项填写一个，无需输入井号）
+        type: string
+        list: true
+      - name: excerpt
+        label: 摘要
+        type: text
+      - name: hasAI
+        label: 显示 AI 生成内容提示
+        type: boolean
+        default: false
+      - name: recommended
+        label: 加入推荐阅读
+        type: boolean
+        default: false
       - name: body
-        label: 文章正文
+        label: 正文
+        type: rich-text
+        required: true
+  - name: notes
+    label: 笔记
+    type: collection
+    path: content/notes
+    extension: md
+    format: yaml-frontmatter
+    subfolders: false
+    filename: "{year}-{month}-{day}-{hour}-{minute}-{second}.md"
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: author
+        label: 作者
+        type: string
+        default: stone
+        required: true
+      - name: date
+        label: 发布日期
+        type: date
+        required: true
+      - name: tags
+        label: 标签（每项填写一个，无需输入井号）
+        type: string
+        list: true
+      - name: excerpt
+        label: 摘要
+        type: text
+      - name: hasAI
+        label: 显示 AI 生成内容提示
+        type: boolean
+        default: false
+      - name: body
+        label: 正文
         type: rich-text
         required: true
